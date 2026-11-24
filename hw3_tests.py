@@ -2,6 +2,7 @@ import data
 import build_data
 import unittest
 import hw3
+from hw3 import population_total
 
 # These two values are defined to support testing below. The
 # data within these structures should not be modified. Doing
@@ -180,6 +181,12 @@ class TestCases(unittest.TestCase):
 
     # Part 1
     # test population_total
+
+    def test_population_total(self): #test population total of all counties
+        self.assertEqual(318857056, population_total(full_data))
+
+    def test_population_empty(self): #etst population of empty list
+        self.assertEqual(0, population_total([]))
 
     # Part 2
     # test filter_by_state
