@@ -2,7 +2,7 @@ import data
 import build_data
 import unittest
 import hw3
-from hw3 import population_total
+from hw3 import population_total, filter_by_state
 
 # These two values are defined to support testing below. The
 # data within these structures should not be modified. Doing
@@ -180,16 +180,31 @@ class TestCases(unittest.TestCase):
     pass
 
     # Part 1
+
     # test population_total
 
     def test_population_total(self): #test population total of all counties
         self.assertEqual(318857056, population_total(full_data))
 
-    def test_population_empty(self): #etst population of empty list
+    def test_population_empty(self): #test population of empty list
         self.assertEqual(0, population_total([]))
+
+
+#===============================================================================================================
+
 
     # Part 2
     # test filter_by_state
+
+    def test_california(self): #filters by counties in California
+        self.assertEqual(2, len(filter_by_state(reduced_data, "CA"))) #a list of 2 county objects should return 
+
+    def test_california_full(self): #filters by all counties in California in the full dataset
+        self.assertEqual(58,len(filter_by_state(full_data, "CA")))
+
+
+#===============================================================================================================
+
 
     # Part 3
     # test population_by_education
