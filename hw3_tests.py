@@ -2,7 +2,7 @@ import data
 import build_data
 import unittest
 import hw3
-from hw3 import population_total, filter_by_state
+from hw3 import population_total, filter_by_state, population_by_education
 
 # These two values are defined to support testing below. The
 # data within these structures should not be modified. Doing
@@ -176,6 +176,30 @@ reduced_data = [
         'WY')
     ]
 
+slo_data = [data.CountyDemographics(
+        {'Percent 65 and Older': 17.5,
+         'Percent Under 18 Years': 18.1,
+         'Percent Under 5 Years': 4.8},
+        'San Luis Obispo County',
+        {"Bachelor's Degree or Higher": 31.5,
+         'High School or Higher': 89.6},
+        {'American Indian and Alaska Native Alone': 1.4,
+         'Asian Alone': 3.8,
+         'Black Alone': 2.2,
+         'Hispanic or Latino': 22.0,
+         'Native Hawaiian and Other Pacific Islander Alone': 0.2,
+         'Two or More Races': 3.4,
+         'White Alone': 89.0,
+         'White Alone, not Hispanic or Latino': 69.5},
+        {'Per Capita Income': 29954,
+         'Persons Below Poverty Level': 14.3,
+         'Median Household Income': 58697},
+        {'2010 Population': 269637,
+         '2014 Population': 279083,
+         'Population Percent Change': 3.5,
+         'Population per Square Mile': 81.7},
+        'CA')]
+
 class TestCases(unittest.TestCase):
     pass
 
@@ -194,6 +218,7 @@ class TestCases(unittest.TestCase):
 
 
     # Part 2
+
     # test filter_by_state
 
     def test_california(self): #filters by counties in California
@@ -207,8 +232,26 @@ class TestCases(unittest.TestCase):
 
 
     # Part 3
+
     # test population_by_education
+
+    def test_slo(self): #by slo county
+        self.assertEqual(87911.145, population_by_education(slo_data, "Bachelor's Degree or Higher"))
+
+    def test_empty(self): #empty list
+        self.assertEqual(0, population_by_education([], "Bachelor's Degree or Higher"))
+
+#---------------------------------------------------------------------------------------------------------------
+
+
     # test population_by_ethnicity
+
+
+
+
+#---------------------------------------------------------------------------------------------------------------
+
+
     # test population_below_poverty_level
 
     # Part 4
