@@ -23,11 +23,15 @@ def filter_by_state(counties: list, state: str) -> list:
 def population_by_education(counties: list, key: str) -> float:
     population_total = 0
     for county in counties:
-        if key == "Bachelor's Degree or Higher":
-            population_total += (county.population["2014 Population"] * county.education["Bachelor's Degree or Higher"] / 100)
-        elif key == "High School or Higher":
-            population_total += (county.population["2014 Population"] * county.education["High School or Higher"] / 100)
+            population_total += (county.population["2014 Population"] * county.education[key] / 100)
     return population_total
 
 
 #===============================================================================================================
+
+
+# function 4: takes in list of county objects and returns population amount depending on ethnicity key
+# def population_by_ethnicity(counties: list, key: str) -> float:
+#     population_total = 0
+#     for county in counties:
+        
