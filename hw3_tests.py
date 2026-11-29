@@ -2,7 +2,7 @@ import data
 import build_data
 import unittest
 import hw3
-from hw3 import population_total, filter_by_state, population_by_education, population_by_ethnicity, population_below_poverty_level, percent_by_education, percent_by_ethnicity, percent_below_poverty_level, education_greater_than, education_less_than, ethnicity_greater_than
+from hw3 import population_total, filter_by_state, population_by_education, population_by_ethnicity, population_below_poverty_level, percent_by_education, percent_by_ethnicity, percent_below_poverty_level, education_greater_than, education_less_than, ethnicity_greater_than, ethnicity_less_than
 
 # These two values are defined to support testing below. The
 # data within these structures should not be modified. Doing
@@ -330,9 +330,22 @@ class TestCases(unittest.TestCase):
     def test_empty_ethnicity_greater_than(self): #empty list
         self.assertEqual(0, len(ethnicity_greater_than([], "White Alone", 90)))
 
+#---------------------------------------------------------------------------------------------------------------
 
     # test ethnicity_less_than
+
+    def test_ethnicity_less_than(self): #reducded data set filtered by white alone lower than 90%
+        self.assertEqual(4, len(ethnicity_less_than(reduced_data, "White Alone", 90)))
+
+    def test_empty_ethnicity_less_than(self): #empty list
+        self.assertEqual(0, len(ethnicity_less_than([], "White Alone", 90)))
+
+#---------------------------------------------------------------------------------------------------------------
+
     # test below_poverty_level_greater_than
+
+    
+
     # test below_poverty_level_less_than
 
 
