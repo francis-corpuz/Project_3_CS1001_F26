@@ -360,6 +360,9 @@ class TestCases(unittest.TestCase):
     def test_below_poverty_less_empty(self): # empty list
         self.assertEqual(0, len(below_poverty_level_less_than([], 15)))
 
+def test_population_total_empty(self):
+    self.assertEqual(hw3.population_total([]), 0)
+
 
 
 if __name__ == '__main__':
