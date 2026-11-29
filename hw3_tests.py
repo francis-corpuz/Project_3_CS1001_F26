@@ -2,7 +2,7 @@ import data
 import build_data
 import unittest
 import hw3
-from hw3 import population_total, filter_by_state, population_by_education, population_by_ethnicity, population_below_poverty_level, percent_by_education, percent_by_ethnicity, percent_below_poverty_level
+from hw3 import population_total, filter_by_state, population_by_education, population_by_ethnicity, population_below_poverty_level, percent_by_education, percent_by_ethnicity, percent_below_poverty_level, education_greater_than
 
 # These two values are defined to support testing below. The
 # data within these structures should not be modified. Doing
@@ -301,6 +301,13 @@ class TestCases(unittest.TestCase):
 
     # test education_greater_than
 
+    def test_education_greater_reduced(self): #reduced data set filtered by bachelors percentage greater than %30
+        self.assertEqual(2, len(education_greater_than(reduced_data, "Bachelor's Degree or Higher", 30)))
+
+    def test_empty_greater(self): #empty list
+        self.assertEqual([], education_greater_than([], "Bachelor's Degree or Higher", 10))
+
+    
     # test education_less_than
     # test ethnicity_greater_than
     # test ethnicity_less_than

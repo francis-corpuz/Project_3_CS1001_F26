@@ -74,3 +74,13 @@ def percent_below_poverty_level(counties: list) -> float:
     for county in counties:
         percentage_total += (100 * (population_below_poverty_level(counties)) / county.population["2014 Population"])
     return percentage_total
+
+#===============================================================================================================
+
+# function 9: takes in list of county objects and return counties whose education[key] value is greater than or less than the given percentage threshold, respectively.
+def education_greater_than(counties: list, key: str, threshold: float) -> list:
+    county_list = []
+    for county in counties:
+        if county.education[key] > threshold:
+            county_list.append(county)
+    return county_list
