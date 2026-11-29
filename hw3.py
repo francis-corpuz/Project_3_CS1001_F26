@@ -31,7 +31,9 @@ def population_by_education(counties: list, key: str) -> float:
 
 
 # function 4: takes in list of county objects and returns population amount depending on ethnicity key
-# def population_by_ethnicity(counties: list, key: str) -> float:
-#     population_total = 0
-#     for county in counties:
+def population_by_ethnicity(counties: list, key: str) -> float:
+    population_total = 0
+    for county in counties:
+         population_total += (county.population["2014 Population"] * county.ethnicities[key] / 100)
+    return population_total
         
