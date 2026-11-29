@@ -97,4 +97,10 @@ def education_less_than(counties: list, key: str, threshold: float) -> list:
 
 #===============================================================================================================
 
-# function 11:
+# function 11: takes in list of county objects and return counties whose ethnicities[key] value is greater than or less than the given percentage threshold, respectively
+def ethnicity_greater_than(counties: list, key: str, threshold: float) -> list:
+    county_list = []
+    for county in counties:
+        if county.ethnicities[key] > threshold:
+            county_list.append(county)
+    return county_list
