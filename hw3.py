@@ -68,3 +68,9 @@ def percent_by_ethnicity(counties: list, key: str) -> float:
 
 #===============================================================================================================
 
+# function 8: takes in list of county objects and return overall 2014 percentage depending on poverty level key
+def percent_below_poverty_level(counties: list) -> float:
+    percentage_total = 0
+    for county in counties:
+        percentage_total += (100 * (population_below_poverty_level(counties)) / county.population["2014 Population"])
+    return percentage_total
