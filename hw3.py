@@ -36,4 +36,18 @@ def population_by_ethnicity(counties: list, key: str) -> float:
     for county in counties:
          population_total += (county.population["2014 Population"] * county.ethnicities[key] / 100)
     return population_total
-        
+
+
+#===============================================================================================================
+
+
+# function 5: takes in list of county objects and returns population amount depending on poverty level key
+def population_below_poverty_level(counties: list) -> float:
+    population_total = 0
+    for county in counties:
+        population_total += (county.population["2014 Population"] * county.income["Persons Below Poverty Level"] / 100)
+    return population_total
+
+#===============================================================================================================
+
+# function 6: 

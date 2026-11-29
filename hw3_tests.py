@@ -2,7 +2,7 @@ import data
 import build_data
 import unittest
 import hw3
-from hw3 import population_total, filter_by_state, population_by_education, population_by_ethnicity
+from hw3 import population_total, filter_by_state, population_by_education, population_by_ethnicity, population_below_poverty_level
 
 # These two values are defined to support testing below. The
 # data within these structures should not be modified. Doing
@@ -257,6 +257,16 @@ class TestCases(unittest.TestCase):
 
 
     # test population_below_poverty_level
+
+    def test_slo_below_poverty(self): #slo population below poverty level
+        self.assertEqual(39908, int(population_below_poverty_level(slo_data)))
+
+    def test_empty_below(self): # empty list
+        self.assertEqual(0, population_below_poverty_level([]))
+
+
+#---------------------------------------------------------------------------------------------------------------
+
 
     # Part 4
     # test percent_by_education
