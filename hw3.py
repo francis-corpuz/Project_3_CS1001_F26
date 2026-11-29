@@ -114,3 +114,24 @@ def ethnicity_less_than(counties: list, key: str, threshold: float) -> list:
         if county.ethnicities[key] > threshold:
             county_list.append(county)
     return county_list
+
+#===============================================================================================================
+
+# function 13: takes in list of county objects and return counties whose income["Persons Below Poverty Level"] value is greater than or less than the threshold, respectively
+def below_poverty_level_greater_than(counties: list, threshold: float) -> list:
+    county_list = []
+    for county in counties:
+        if county.income["Persons Below Poverty Level"] > threshold:
+            county_list.append(county)
+    return county_list
+
+#===============================================================================================================
+
+# function 13: takes in list of county objects and return counties whose income["Persons Below Poverty Level"] value is greater than or less than the threshold, respectively
+def below_poverty_level_less_than(counties: list, threshold: float) -> list:
+    county_list = []
+    for county in counties:
+        if county.income["Persons Below Poverty Level"] < threshold:
+            county_list.append(county)
+    return county_list
+
